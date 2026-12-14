@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eef4f8">
+  <script>
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#101a23" : "#eef4f8";
+    }
+    try {
+      applyTheme(localStorage.getItem("clareou-theme") === "dark" ? "dark" : "light");
+    } catch (error) {
+      console.warn("Não foi possível ler a preferência de tema; usando o tema claro.", error);
+      applyTheme("light");
+    }
+  </script>
   <meta name="description" content="O tempo agora e nos próximos cinco dias. Pesquise uma cidade e consulte a previsão com dados da Open-Meteo.">
   <title>Clareou — previsão do tempo</title>
   <style>
@@ -124,6 +136,11 @@
     .brand { display: flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 750; letter-spacing: -.8px; }
     .brand .icon { color: var(--brand); width: 29px; height: 29px; }
     .brand span { color: var(--brand); }
+    .header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    #theme-toggle { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--border-control); border-radius: 9px; background: var(--surface); color: var(--text); font-size: 14px; }
+    #theme-toggle:hover { background: var(--result-highlight); }
+    #theme-toggle .icon { width: 20px; height: 20px; }
+    #theme-toggle[aria-pressed="false"] .theme-sun, #theme-toggle[aria-pressed="true"] .theme-moon { display: none; }
     .intro { margin: 8px 0 28px; color: var(--text-intro); font-size: 15px; }
     .search { display: flex; align-items: center; gap: 12px; background: var(--surface); padding: 7px 7px 7px 17px; border: 1px solid var(--border-control); border-radius: 14px; }
     .search:focus-within { outline: 3px solid var(--focus-ring); border-color: var(--focus); }
@@ -226,7 +243,14 @@
   </svg>
   <main>
     <header>
-      <div class="brand"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>clareou<span>.</span></div>
+      <div class="header-row">
+        <div class="brand"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>clareou<span>.</span></div>
+        <button id="theme-toggle" type="button" aria-pressed="false">
+          <svg class="icon theme-moon" aria-hidden="true"><use href="#moon"/></svg>
+          <svg class="icon theme-sun" aria-hidden="true"><use href="#sun"/></svg>
+          Tema escuro
+        </button>
+      </div>
       <p class="intro">O tempo lá fora, sem complicar.</p>
     </header>
     <form class="search" id="search-form" role="search">
@@ -268,6 +292,17 @@
   <script>
     "use strict";
     const $ = (id) => document.getElementById(id);
+    $("theme-toggle").setAttribute("aria-pressed", document.documentElement.dataset.theme === "dark");
+    $("theme-toggle").addEventListener("click", () => {
+      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(theme);
+      $("theme-toggle").setAttribute("aria-pressed", theme === "dark");
+      try {
+        localStorage.setItem("clareou-theme", theme);
+      } catch (error) {
+        console.warn("Não foi possível salvar a preferência de tema; a escolha vale apenas nesta página.", error);
+      }
+    });
     const saoPaulo = { name: "São Paulo", admin1: "São Paulo", country: "Brasil", latitude: -23.5505, longitude: -46.6333, timezone: "America/Sao_Paulo" };
     const offlineCities = [
       saoPaulo,
