@@ -7,78 +7,183 @@
   <meta name="description" content="O tempo agora e nos próximos cinco dias. Pesquise uma cidade e consulte a previsão com dados da Open-Meteo.">
   <title>Clareou — previsão do tempo</title>
   <style>
-    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #233649; background: #eef4f8; font-synthesis: none; }
+    :root {
+      color-scheme: light;
+      --page: #eef4f8;
+      --surface: #fff;
+      --text: #233649;
+      --text-intro: #566a7b;
+      --text-secondary: #526678;
+      --text-muted: #607181;
+      --placeholder: #657787;
+      --brand: #9b6804;
+      --border-control: #c9d6e0;
+      --border-surface: #dfe7ed;
+      --border-divider: #e4ebf0;
+      --focus: #2369b4;
+      --focus-ring: #bdd8f2;
+      --search-icon: #647a8b;
+      --action: #263f54;
+      --action-hover: #355a77;
+      --on-action: #fff;
+      --result-highlight: #e5eff8;
+      --link: #405d75;
+      --link-hover: #153f6a;
+      --live: #29715b;
+      --demo: #9a6909;
+      --notice-surface: #fff3d4;
+      --notice-text: #71520f;
+      --precipitation: #38678f;
+      --cloud-accent: #205a88;
+      --cloud-tint: #e1eef9;
+      --cloud-line: #b6d2e8;
+      --sun-accent: #77530b;
+      --sun-tint: #fcf0ce;
+      --sun-line: #e8d294;
+      --rain-accent: #375c94;
+      --rain-tint: #e1e9fa;
+      --rain-line: #c1cfeb;
+      --snow-accent: #25646f;
+      --snow-tint: #def1f3;
+      --snow-line: #afd3d9;
+      --storm-accent: #67508a;
+      --storm-tint: #ece5f7;
+      --storm-line: #cfc0e2;
+      --icon-sun-fill: #efb83c;
+      --icon-sun-stroke: #b57b0a;
+      --icon-cloud-fill: #f8fbff;
+      --icon-rain-stroke: #4b80bd;
+      --icon-lightning-stroke: #a97717;
+      --icon-moon-fill: #f7e6ac;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--page);
+      font-synthesis: none;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101a23;
+      --surface: #1b2a36;
+      --text: #eef5fb;
+      --text-intro: #c6d6e3;
+      --text-secondary: #d4e1eb;
+      --text-muted: #c6d6e3;
+      --placeholder: #b5c9d9;
+      --brand: #f8cf70;
+      --border-control: #718b9f;
+      --border-surface: #476174;
+      --border-divider: #476174;
+      --focus: #91caff;
+      --focus-ring: #91caff;
+      --search-icon: #b5c9d9;
+      --action: #b6d8f4;
+      --action-hover: #d0e7fa;
+      --on-action: #132a3d;
+      --result-highlight: #30495e;
+      --link: #b6d8f4;
+      --link-hover: #e1f1ff;
+      --live: #8bd7b7;
+      --demo: #f8cf70;
+      --notice-surface: #3a301a;
+      --notice-text: #f5daa0;
+      --precipitation: #a9d2f5;
+      --cloud-accent: #b6d8f4;
+      --cloud-tint: #213443;
+      --cloud-line: #7599b4;
+      --sun-accent: #f8d787;
+      --sun-tint: #39311f;
+      --sun-line: #a58b50;
+      --rain-accent: #bbd2ff;
+      --rain-tint: #243249;
+      --rain-line: #829bc4;
+      --snow-accent: #a9e2e8;
+      --snow-tint: #20383c;
+      --snow-line: #6e9fa6;
+      --storm-accent: #dcc6ff;
+      --storm-tint: #332d44;
+      --storm-line: #9e88b8;
+      --icon-sun-fill: #efb83c;
+      --icon-sun-stroke: #f8cf70;
+      --icon-cloud-fill: #273c4d;
+      --icon-rain-stroke: #9dcaff;
+      --icon-lightning-stroke: #f8cf70;
+      --icon-moon-fill: #f7e6ac;
+      --selection-surface: #b6d8f4;
+      --selection-text: #132a3d;
+    }
+    :root[data-theme="dark"] ::selection { background: var(--selection-surface); color: var(--selection-text); }
     * { box-sizing: border-box; }
     body { margin: 0; }
     button, input { font: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
     button { cursor: pointer; }
-    button:focus-visible, a:focus-visible { outline: 3px solid #2369b4; outline-offset: 4px; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
     .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
     .icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     main { width: min(100% - 40px, 600px); margin: 0 auto; padding: 48px 0 28px; }
     .brand { display: flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 750; letter-spacing: -.8px; }
-    .brand .icon { color: #9b6804; width: 29px; height: 29px; }
-    .intro { margin: 8px 0 28px; color: #566a7b; font-size: 15px; }
-    .search { display: flex; align-items: center; gap: 12px; background: white; padding: 7px 7px 7px 17px; border: 1px solid #c9d6e0; border-radius: 14px; }
-    .search:focus-within { outline: 3px solid #bdd8f2; border-color: #2369b4; }
-    .search > .icon { color: #647a8b; width: 20px; }
-    input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; padding: 10px 0; color: #233649; font-size: 15px; }
-    input::placeholder { color: #657787; opacity: 1; }
-    .search button { border: 0; background: #263f54; color: white; border-radius: 9px; padding: 12px 17px; font-size: 14px; font-weight: 600; }
-    .search button:hover { background: #355a77; }
-    #search-status { margin: 10px 2px 0; font-size: 13px; color: #526678; line-height: 1.6; }
+    .brand .icon { color: var(--brand); width: 29px; height: 29px; }
+    .brand span { color: var(--brand); }
+    .intro { margin: 8px 0 28px; color: var(--text-intro); font-size: 15px; }
+    .search { display: flex; align-items: center; gap: 12px; background: var(--surface); padding: 7px 7px 7px 17px; border: 1px solid var(--border-control); border-radius: 14px; }
+    .search:focus-within { outline: 3px solid var(--focus-ring); border-color: var(--focus); }
+    .search > .icon { color: var(--search-icon); width: 20px; }
+    input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; padding: 10px 0; color: var(--text); font-size: 15px; }
+    input::placeholder { color: var(--placeholder); opacity: 1; }
+    .search button { border: 0; background: var(--action); color: var(--on-action); border-radius: 9px; padding: 12px 17px; font-size: 14px; font-weight: 600; }
+    .search button:hover { background: var(--action-hover); }
+    #search-status { margin: 10px 2px 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
     #search-status:empty { display: none; }
-    #results { padding: 0; margin: 10px 0 0; list-style: none; background: white; border-radius: 12px; overflow: hidden; }
+    #results { padding: 0; margin: 10px 0 0; list-style: none; background: var(--surface); border-radius: 12px; overflow: hidden; }
     #results:empty { display: none; }
-    #results li + li { border-top: 1px solid #e4ebf0; }
-    #results button { display: block; width: 100%; text-align: left; border: 0; padding: 15px 18px; background: transparent; color: #233649; }
-    #results button:hover, #results button:focus-visible { background: #e5eff8; outline-offset: -3px; }
-    #results small { display: block; color: #526678; margin-top: 4px; }
-    .weather { --accent: #205a88; --tint: #e1eef9; --line: #b6d2e8; margin-top: 26px; }
-    .weather[data-tone="sun"] { --accent: #77530b; --tint: #fcf0ce; --line: #e8d294; }
-    .weather[data-tone="rain"] { --accent: #375c94; --tint: #e1e9fa; --line: #c1cfeb; }
-    .weather[data-tone="snow"] { --accent: #25646f; --tint: #def1f3; --line: #afd3d9; }
-    .weather[data-tone="storm"] { --accent: #67508a; --tint: #ece5f7; --line: #cfc0e2; }
+    #results li + li { border-top: 1px solid var(--border-divider); }
+    #results button { display: block; width: 100%; text-align: left; border: 0; padding: 15px 18px; background: transparent; color: var(--text); }
+    #results button:hover, #results button:focus-visible { background: var(--result-highlight); outline-offset: -3px; }
+    #results small { display: block; color: var(--text-secondary); margin-top: 4px; }
+    .weather { --accent: var(--cloud-accent); --tint: var(--cloud-tint); --line: var(--cloud-line); margin-top: 26px; }
+    .weather[data-tone="sun"] { --accent: var(--sun-accent); --tint: var(--sun-tint); --line: var(--sun-line); }
+    .weather[data-tone="rain"] { --accent: var(--rain-accent); --tint: var(--rain-tint); --line: var(--rain-line); }
+    .weather[data-tone="snow"] { --accent: var(--snow-accent); --tint: var(--snow-tint); --line: var(--snow-line); }
+    .weather[data-tone="storm"] { --accent: var(--storm-accent); --tint: var(--storm-tint); --line: var(--storm-line); }
     .current { background: var(--tint); border: 1px solid var(--line); border-radius: 24px; padding: 28px; position: relative; overflow: hidden; }
     .location { display: flex; align-items: center; gap: 6px; color: var(--accent); }
     .location .icon { width: 18px; height: 18px; }
     h1 { font-size: 23px; line-height: 1.2; margin: 0; letter-spacing: -.5px; overflow-wrap: anywhere; }
-    #region { color: #526678; font-size: 13px; margin: 7px 0 0 24px; line-height: 1.5; }
+    #region { color: var(--text-secondary); font-size: 13px; margin: 7px 0 0 24px; line-height: 1.5; }
     .today { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 26px 0 24px; }
     #temperature { font-size: clamp(72px, 16vw, 96px); line-height: 1; font-weight: 500; letter-spacing: -5px; }
     .degree { font-size: .45em; vertical-align: top; display: inline-block; margin-top: 9px; letter-spacing: -1px; }
     #condition { margin: 10px 0 0; font-size: 17px; font-weight: 600; }
-    #high-low { font-size: 14px; color: #526678; margin: 8px 0 0; }
+    #high-low { font-size: 14px; color: var(--text-secondary); margin: 8px 0 0; }
     .hero-icon { width: 136px; height: 136px; flex-shrink: 0; color: var(--accent); }
     .details { border-top: 1px solid var(--line); padding-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; }
-    .details dt { color: #526678; font-size: 12px; display: flex; align-items: center; gap: 5px; }
+    .details dt { color: var(--text-secondary); font-size: 12px; display: flex; align-items: center; gap: 5px; }
     .details dt .icon { width: 15px; height: 15px; }
     .details dd { margin: 7px 0 0; font-size: 17px; font-weight: 650; }
-    .update { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 3px 0; font-size: 12px; color: #526678; }
+    .update { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 3px 0; font-size: 12px; color: var(--text-secondary); }
     #source { display: flex; align-items: center; gap: 6px; }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: #29715b; flex-shrink: 0; }
-    .demo .dot { background: #9a6909; }
-    #refresh { display: flex; align-items: center; gap: 4px; padding: 8px 0 8px 10px; border: 0; background: none; color: #405d75; font-size: 12px; }
-    #refresh:hover { color: #153f6a; text-decoration: underline; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--live); flex-shrink: 0; }
+    .demo .dot { background: var(--demo); }
+    #refresh { display: flex; align-items: center; gap: 4px; padding: 8px 0 8px 10px; border: 0; background: none; color: var(--link); font-size: 12px; }
+    #refresh:hover { color: var(--link-hover); text-decoration: underline; }
     #refresh .icon { width: 14px; height: 14px; }
-    #notice { font-size: 13px; line-height: 1.6; background: #fff3d4; color: #71520f; padding: 12px 15px; border-radius: 10px; margin: 10px 0 0; }
+    #notice { font-size: 13px; line-height: 1.6; background: var(--notice-surface); color: var(--notice-text); padding: 12px 15px; border-radius: 10px; margin: 10px 0 0; }
     #notice:empty { display: none; }
     .forecast-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 32px 2px 15px; }
     h2 { font-size: 18px; margin: 0; letter-spacing: -.4px; }
-    .forecast-heading span { font-size: 12px; color: #526678; }
+    .forecast-heading span { font-size: 12px; color: var(--text-secondary); }
     .forecast { display: grid; gap: 9px; }
-    .day { display: grid; grid-template-columns: 90px 1fr 100px; gap: 14px; align-items: center; border: 1px solid #dfe7ed; background: #fff; padding: 17px 19px; border-radius: 14px; }
+    .day { display: grid; grid-template-columns: 90px 1fr 100px; gap: 14px; align-items: center; border: 1px solid var(--border-surface); background: var(--surface); padding: 17px 19px; border-radius: 14px; }
     .day h3 { font-size: 14px; margin: 0; }
-    .day time { display: block; margin-top: 5px; font-size: 12px; color: #607181; }
+    .day time { display: block; margin-top: 5px; font-size: 12px; color: var(--text-muted); }
     .day-weather { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .day-weather .icon { width: 33px; height: 33px; color: var(--accent); }
-    .day-weather span { font-size: 13px; color: #526678; line-height: 1.4; }
+    .day-weather span { font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
     .range { text-align: right; white-space: nowrap; font-size: 17px; font-variant-numeric: tabular-nums; }
-    .range span { color: #607181; margin-left: 9px; font-weight: 400; }
-    .rain-chance { display: block; font-size: 11px; color: #38678f; font-weight: 400; margin-top: 6px; }
-    footer { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; color: #607181; font-size: 12px; margin: 28px 0 0; }
-    footer a { color: #405d75; text-underline-offset: 3px; }
+    .range span { color: var(--text-muted); margin-left: 9px; font-weight: 400; }
+    .rain-chance { display: block; font-size: 11px; color: var(--precipitation); font-weight: 400; margin-top: 6px; }
+    footer { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; color: var(--text-muted); font-size: 12px; margin: 28px 0 0; }
+    footer a { color: var(--link); text-underline-offset: 3px; }
     .weather[aria-busy="true"] .current { opacity: .65; }
     @media (max-width: 440px) {
       main { width: calc(100% - 28px); padding-top: 28px; }
@@ -104,14 +209,14 @@
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="#efb83c" stroke="#b57b0a"/><path d="M24 3v5m0 32v5M3 24h5m32 0h5M9 9l4 4m22 22 4 4M9 39l4-4m22-22 4-4"/></symbol>
-    <symbol id="cloud" viewBox="0 0 48 48"><path d="M12 36a9 9 0 0 1-1-18 13 13 0 0 1 25 0 9 9 0 0 1-1 18Z" fill="#f8fbff"/></symbol>
-    <symbol id="partly" viewBox="0 0 48 48"><circle cx="30" cy="17" r="9" fill="#efb83c" stroke="#b57b0a"/><path d="M30 2v3m15 12h-3M40.5 6.5l-2 2M19.5 6.5l2 2" stroke="#b57b0a"/><path d="M11 39a8 8 0 0 1 0-16 11 11 0 0 1 21-2 9 9 0 1 1 4 18Z" fill="#f8fbff"/></symbol>
-    <symbol id="rain" viewBox="0 0 48 48"><path d="M11 29a8 8 0 0 1 0-16 11 11 0 0 1 21-2 9 9 0 1 1 4 18Z" fill="#f8fbff"/><path d="m15 35-2 5m12-5-3 8m13-8-2 5" stroke="#4b80bd" stroke-width="2.5"/></symbol>
-    <symbol id="storm" viewBox="0 0 48 48"><path d="M11 29a8 8 0 0 1 0-16 11 11 0 0 1 21-2 9 9 0 1 1 4 18Z" fill="#f8fbff"/><path d="m25 26-7 11h7l-4 9 13-15h-9l4-5" fill="#efb83c" stroke="#a97717"/></symbol>
+    <symbol id="sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="var(--icon-sun-fill)" stroke="var(--icon-sun-stroke)"/><path d="M24 3v5m0 32v5M3 24h5m32 0h5M9 9l4 4m22 22 4 4M9 39l4-4m22-22 4-4"/></symbol>
+    <symbol id="cloud" viewBox="0 0 48 48"><path d="M12 36a9 9 0 0 1-1-18 13 13 0 0 1 25 0 9 9 0 0 1-1 18Z" fill="var(--icon-cloud-fill)"/></symbol>
+    <symbol id="partly" viewBox="0 0 48 48"><circle cx="30" cy="17" r="9" fill="var(--icon-sun-fill)" stroke="var(--icon-sun-stroke)"/><path d="M30 2v3m15 12h-3M40.5 6.5l-2 2M19.5 6.5l2 2" stroke="var(--icon-sun-stroke)"/><path d="M11 39a8 8 0 0 1 0-16 11 11 0 0 1 21-2 9 9 0 1 1 4 18Z" fill="var(--icon-cloud-fill)"/></symbol>
+    <symbol id="rain" viewBox="0 0 48 48"><path d="M11 29a8 8 0 0 1 0-16 11 11 0 0 1 21-2 9 9 0 1 1 4 18Z" fill="var(--icon-cloud-fill)"/><path d="m15 35-2 5m12-5-3 8m13-8-2 5" stroke="var(--icon-rain-stroke)" stroke-width="2.5"/></symbol>
+    <symbol id="storm" viewBox="0 0 48 48"><path d="M11 29a8 8 0 0 1 0-16 11 11 0 0 1 21-2 9 9 0 1 1 4 18Z" fill="var(--icon-cloud-fill)"/><path d="m25 26-7 11h7l-4 9 13-15h-9l4-5" fill="var(--icon-sun-fill)" stroke="var(--icon-lightning-stroke)"/></symbol>
     <symbol id="snow" viewBox="0 0 48 48"><use href="#cloud"/><path d="M16 39v7m-3-5 6 3m0-3-6 3m19-5v7m-3-5 6 3m0-3-6 3"/></symbol>
     <symbol id="fog" viewBox="0 0 48 48"><use href="#cloud"/><path d="M7 40h34M13 46h22"/></symbol>
-    <symbol id="moon" viewBox="0 0 48 48"><path d="M34 32A17 17 0 0 1 17 8a17 17 0 1 0 23 23Z" fill="#f7e6ac"/></symbol>
+    <symbol id="moon" viewBox="0 0 48 48"><path d="M34 32A17 17 0 0 1 17 8a17 17 0 1 0 23 23Z" fill="var(--icon-moon-fill)"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
     <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3S5 11 5 15a7 7 0 0 0 14 0c0-4-7-12-7-12Z"/></symbol>
@@ -121,7 +226,7 @@
   </svg>
   <main>
     <header>
-      <div class="brand"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>clareou<span style="color:#9b6804">.</span></div>
+      <div class="brand"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>clareou<span>.</span></div>
       <p class="intro">O tempo lá fora, sem complicar.</p>
     </header>
     <form class="search" id="search-form" role="search">
